@@ -518,19 +518,19 @@ class ImportFromDumpJob extends AbstractJob
                             if ($transformedProperty['type'] == 'resource') {
                                 $this->propertiesToAddLater[strval($itemSet['id'])][] =
                                     array_merge(
-                                    [
-                                        'property_id' => intval($propertyId),
-                                        'resource_name' => 'item_set',
-                                    ],
-                                    $transformedProperty);
+                                        [
+                                            'property_id' => intval($propertyId),
+                                            'resource_name' => 'item_set',
+                                        ],
+                                        $transformedProperty);
                             } else {
                                 $itemSetData[$term][] =
                                 array_merge(
-                                [
-                                    'property_id' => intval($propertyId),
-                                    'is_public' => '1',
-                                ],
-                                $transformedProperty);
+                                    [
+                                        'property_id' => intval($propertyId),
+                                        'is_public' => '1',
+                                    ],
+                                    $transformedProperty);
                             }
                         }
                     }
@@ -615,7 +615,6 @@ class ImportFromDumpJob extends AbstractJob
 
             $stmt = $dumpConn->executeQuery($sql, [$item['id']]);
             $propertyValues = $stmt->fetchAllAssociative();
-
 
             $altTextCol = $hasAltText ? ', %1$sfiles.alt_text' : '';
             $sql = sprintf(
@@ -702,19 +701,19 @@ class ImportFromDumpJob extends AbstractJob
                             if ($transformedProperty['type'] == 'resource') {
                                 $this->propertiesToAddLater[strval($item['id'])][] =
                                     array_merge(
-                                    [
-                                        'property_id' => intval($propertyId),
-                                        'resource_name' => 'item',
-                                    ],
-                                    $transformedProperty);
+                                        [
+                                            'property_id' => intval($propertyId),
+                                            'resource_name' => 'item',
+                                        ],
+                                        $transformedProperty);
                             } else {
                                 $itemData[$term][] =
                                 array_merge(
-                                [
-                                    'property_id' => intval($propertyId),
-                                    'is_public' => '1',
-                                ],
-                                $transformedProperty);
+                                    [
+                                        'property_id' => intval($propertyId),
+                                        'is_public' => '1',
+                                    ],
+                                    $transformedProperty);
                             }
                         }
                     }
@@ -1017,11 +1016,11 @@ class ImportFromDumpJob extends AbstractJob
         }
 
         return [
-          'type' => 'uri',
-          '@annotation' => null,
-          'o:lang' => '',
-          '@id' => $value,
-          'o:label' => $label,
+            'type' => 'uri',
+            '@annotation' => null,
+            'o:lang' => '',
+            '@id' => $value,
+            'o:label' => $label,
         ];
     }
 

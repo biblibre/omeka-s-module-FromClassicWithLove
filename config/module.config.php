@@ -74,7 +74,7 @@ return [
             ],
         ],
     ],
-   'router' => [
+    'router' => [
         'routes' => [
             'admin' => [
                 'child_routes' => [
