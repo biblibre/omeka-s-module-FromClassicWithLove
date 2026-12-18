@@ -7,6 +7,8 @@ use FromClassicWithLove\Entity\FromClassicWithLoveImport;
 
 class ImportFromDumpJob extends AbstractJob
 {
+    use DeleteMappedResourceTrait;
+
     /**
      * @var array
      */
@@ -172,30 +174,22 @@ class ImportFromDumpJob extends AbstractJob
     {
         $logger = $this->getServiceLocator()->get('Omeka\Logger');
 
-        $resources = $this->getServiceLocator()->get('Omeka\ApiManager')->search('fromclassicwithlove_resource_maps',
-            ['job_id' => $this->updatedJobId])->getContent();
+        $updatedClassicIds = [
+            'item' => $this->updatedResources['items'],
+            'item_set' => $this->updatedResources['item_sets'],
+        ];
 
-        foreach ($resources as $resource) {
-            $api = $this->getServiceLocator()->get('Omeka\ApiManager');
-            if ($resource->mappedResourceName() == 'item') {
-                if (!in_array($resource->classicResourceId(), $this->updatedResources['items'])) {
-                    try {
-                        $api->delete('items', $resource->resource()->id());
-                        $api->delete('fromclassicwithlove_resource_maps', $resource->id());
-                    } catch (\Exception $e) {
-                        $logger->warn(sprintf('Error when trying to delete resource: %s.', $e->getMessage()));
-                    }
-                }
+        foreach ($this->getResourceMapRows((int) $this->updatedJobId) as $resourceMap) {
+            $mappedResourceName = $resourceMap['mapped_resource_name'];
+            if (!isset($updatedClassicIds[$mappedResourceName])
+                || in_array($resourceMap['classic_resource_id'], $updatedClassicIds[$mappedResourceName])
+            ) {
+                continue;
             }
-            if ($resource->mappedResourceName() == 'item_set') {
-                if (!in_array($resource->classicResourceId(), $this->updatedResources['item_sets'])) {
-                    try {
-                        $api->delete('item_sets', $resource->resource()->id());
-                        $api->delete('fromclassicwithlove_resource_maps', $resource->id());
-                    } catch (\Exception $e) {
-                        $logger->warn(sprintf('Error when trying to delete resource: %s.', $e->getMessage()));
-                    }
-                }
+            try {
+                $this->deleteMappedResource($mappedResourceName, (int) $resourceMap['resource_id']);
+            } catch (\Exception $e) {
+                $logger->warn(sprintf('Error when trying to delete resource #%d: %s', $resourceMap['resource_id'], $e->getMessage()));
             }
         }
 
