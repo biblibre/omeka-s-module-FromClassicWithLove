@@ -61,7 +61,7 @@ class FromClassicWithLoveResourceMap extends \FromClassicWithLove\Entity\FromCla
 
 
     /**
-     *
+     * 
      * @return array
      */
     public function __sleep()
@@ -74,7 +74,7 @@ class FromClassicWithLoveResourceMap extends \FromClassicWithLove\Entity\FromCla
     }
 
     /**
-     *
+     * 
      */
     public function __wakeup()
     {
@@ -96,7 +96,7 @@ class FromClassicWithLoveResourceMap extends \FromClassicWithLove\Entity\FromCla
     }
 
     /**
-     *
+     * 
      */
     public function __clone()
     {
@@ -133,7 +133,7 @@ class FromClassicWithLoveResourceMap extends \FromClassicWithLove\Entity\FromCla
      * {@inheritDoc}
      * @internal generated method: use only when explicitly handling proxy specific loading logic
      */
-    public function __setInitializer(\Closure $initializer = null): void
+    public function __setInitializer(?\Closure $initializer = null): void
     {
         $this->__initializer__ = $initializer;
     }
@@ -151,7 +151,7 @@ class FromClassicWithLoveResourceMap extends \FromClassicWithLove\Entity\FromCla
      * {@inheritDoc}
      * @internal generated method: use only when explicitly handling proxy specific loading logic
      */
-    public function __setCloner(\Closure $cloner = null): void
+    public function __setCloner(?\Closure $cloner = null): void
     {
         $this->__cloner__ = $cloner;
     }
@@ -176,7 +176,7 @@ class FromClassicWithLoveResourceMap extends \FromClassicWithLove\Entity\FromCla
         return self::$lazyPropertiesDefaults;
     }
 
-
+    
     /**
      * {@inheritDoc}
      */
